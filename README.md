@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# InTrades Estimator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Diagnosis-first job estimating MVP for skilled trades apprentices.
 
-Currently, two official plugins are available:
+> A diagnosis tool that produces a price — not a pricing tool that asks questions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
+- React 18, TypeScript strict, Vite
+- Zustand state management
+- Supabase (PostgreSQL backend)
+- Web Speech API (voice-primary input)
+- pnpm
 
-## React Compiler
+## Design System
+Industrial Brutalism — IBM Plex Mono, Roboto Condensed, 3px borders, #00E676 hi-vis green, #121212 background. Zero white backgrounds. Zero border-radius.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Setup
+1. `cp .env.local.example .env.local` and fill in Supabase credentials
+2. `pnpm install`
+3. `pnpm run dev`
 
-## Expanding the ESLint configuration
+## Commands
+- `pnpm run dev` — development server (port 5173)
+- `pnpm run build` — production build
+- `pnpm run test:run` — run tests once
+- `pnpm run test` — watch mode
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Architecture
+See `docs/plans/` for the full implementation plan (4,873 lines across P0-P10).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Key design decisions:
+- **Assumption-as-atom**: line items are leaves under CONFIRMED assumptions only
+- **No price without a confirmed assumption**: structural gate, enforced at DB level
+- **Voice = confirmation**: speaking your observation IS the Paper Shield mechanic
+- **Seeded Graveyard**: 10-15 curated Symptom Briefs surfaced before any pricing
+- **Foresight post-mortem**: grades reasoning accuracy, not bid-vs-actual

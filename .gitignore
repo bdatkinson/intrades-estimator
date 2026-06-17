@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# InTrades Estimator
+.env.local
+.env.*.local
