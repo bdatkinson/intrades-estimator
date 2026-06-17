@@ -20,7 +20,6 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Network-first strategy: try network, fall back to cache
   event.respondWith(
     fetch(event.request)
       .then((response) => {
